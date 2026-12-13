@@ -1,0 +1,4 @@
+arguments:
+  - analyze
+  - does_not_exist.yaml
+expected_status: 1

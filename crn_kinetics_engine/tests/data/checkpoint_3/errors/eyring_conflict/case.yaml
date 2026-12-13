@@ -1,0 +1,4 @@
+arguments:
+  - mca
+  - model.yaml
+expected_status: 2

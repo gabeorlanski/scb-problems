@@ -1,0 +1,6 @@
+arguments:
+  - simulate
+  - model.yaml
+  - --t-end
+  - "40.0"
+expected_status: 0
