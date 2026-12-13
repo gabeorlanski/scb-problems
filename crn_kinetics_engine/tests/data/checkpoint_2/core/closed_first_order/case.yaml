@@ -1,0 +1,8 @@
+arguments:
+  - simulate
+  - model.yaml
+  - --t-end
+  - "1.0"
+  - --sample-times
+  - "0.0,0.5,1.0"
+expected_status: 0

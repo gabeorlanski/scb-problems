@@ -1,0 +1,6 @@
+arguments:
+  - cme
+  - model.yaml
+  - --t-end
+  - "0.25"
+expected_status: 0

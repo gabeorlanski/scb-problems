@@ -1,0 +1,5 @@
+arguments:
+  - simulate
+  - model.yaml
+  - --steady-state
+expected_status: 3

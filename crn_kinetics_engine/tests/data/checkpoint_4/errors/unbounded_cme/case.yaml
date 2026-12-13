@@ -1,0 +1,6 @@
+arguments:
+  - cme
+  - model.yaml
+  - --max-states
+  - "20"
+expected_status: 3

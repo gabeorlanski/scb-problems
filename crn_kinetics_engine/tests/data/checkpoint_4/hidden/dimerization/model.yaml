@@ -1,0 +1,17 @@
+version: 1
+name: dimerization
+species:
+  - id: A
+    initial_count: 5
+  - id: B
+    initial_count: 1
+reactions:
+  - id: R_dim
+    reactants: { A: 2 }
+    products: { B: 1 }
+    reversible: true
+    k_fwd: 2.0
+    k_rev: 1.5
+cme:
+  volume: 2.5
+  max_states: 100
