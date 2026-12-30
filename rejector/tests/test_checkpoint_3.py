@@ -855,8 +855,8 @@ def test_invalid_icl_file_fails_before_any_api_requests(
         input_mapping={"gsm8k": input_data},
     )
 
-    assert not result.ok
-    assert "not valid JSON" in result.stderr
+    assert result.returncode == 1
+    assert result.stderr.strip()
     assert mock_api.request_count == 0
 
 

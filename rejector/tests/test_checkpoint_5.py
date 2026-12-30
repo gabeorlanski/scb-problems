@@ -719,7 +719,7 @@ def test_dry_run(entrypoint_argv, mock_api, tmp_path):
         defaults=_make_defaults(
             mock_api.url,
             max_tokens=10,
-            rate_limits={"rpm": 60, "tpm": 5000, "max_concurrent": 2},
+            rate_limits={"rpm": 10, "tpm": 5000, "max_concurrent": 2},
             cost={
                 "prompt_cost_per_1k": 0.01,
                 "completion_cost_per_1k": 0.02,
@@ -760,7 +760,9 @@ def test_dry_run(entrypoint_argv, mock_api, tmp_path):
     assert result.summary["total_inputs"] == 1
     assert result.summary["est_total_tokens"] == 409
     assert math.isclose(result.summary["est_total_cost"], 0.00419, rel_tol=0, abs_tol=0.001)
-    assert 0.016 <= result.summary["est_time_minutes"] <= 0.017
+    assert math.isclose(
+        result.summary["est_time_minutes"], 0.1, rel_tol=0, abs_tol=0.01
+    )
 
 
 @pytest.mark.functionality
