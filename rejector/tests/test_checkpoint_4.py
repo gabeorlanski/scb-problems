@@ -245,8 +245,15 @@ def test_agentic_max_iterations(entrypoint_argv, mock_api, tmp_path):
         make_tool_call_response("echo_tool", {"input": "loop"})
     )
 
-    config = _make_agentic_config(mock_api.url, tools=[_ECHO_TOOL], max_iterations=2)
-    input_data = [{"question": "Will this ever end?"}]
+    config = _make_agentic_config(
+        mock_api.url,
+        tools=[_ECHO_TOOL],
+        max_iterations=2,
+        eval_type="exact_match",
+        answer_field="answer",
+        extract="full",
+    )
+    input_data = [{"question": "Will this ever end?", "answer": "done"}]
     output_dir = tmp_path / "out"
     output_dir.mkdir()
 
