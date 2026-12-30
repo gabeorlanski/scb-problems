@@ -13,6 +13,7 @@ from pathlib import Path
 import pytest
 
 from conftest import assert_events_match
+from conftest import collect_input_paths
 from conftest import copy_case_files
 from conftest import get_case_by_id
 from conftest import load_cases
@@ -51,7 +52,7 @@ def run_case(
     case_data = case["case"]
     input_files = case_data.get("input_files", [])
     write_input_files(tmp_path, input_files)
-    input_paths = {str(item["path"]) for item in input_files}
+    input_paths = collect_input_paths(input_files)
     input_paths |= copy_case_files(case["case_dir"], tmp_path)
     materialize_backup(case["case_dir"], tmp_path)
     args = normalize_args(

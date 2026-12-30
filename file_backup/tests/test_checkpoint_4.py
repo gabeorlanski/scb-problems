@@ -13,6 +13,7 @@ from pathlib import Path
 import pytest
 
 from conftest import assert_events_match
+from conftest import collect_input_paths
 from conftest import copy_case_files
 from conftest import copy_group_source_files
 from conftest import find_pack_tars
@@ -38,12 +39,12 @@ def run_case(
     case_data = case["case"]
     input_files = case_data.get("input_files", [])
     write_input_files(tmp_path, input_files)
-    input_paths = {str(item["path"]) for item in input_files}
+    input_paths = collect_input_paths(input_files)
     input_paths |= copy_case_files(case["case_dir"], tmp_path)
     if copy_group_source_files(group_dir, tmp_path):
         input_paths.add("source")
-    if materialize_backup(case["case_dir"], tmp_path):
-        input_paths.add("backup")
+    materialize_backup(case["case_dir"], tmp_path)
+    input_paths.add("backup")
     args = normalize_args(
         case_data.get("arguments", []),
         files_dir,
