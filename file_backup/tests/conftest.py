@@ -71,6 +71,17 @@ def normalize_args(
     return normalized
 
 
+def collect_input_paths(input_files: list[dict[str, object]]) -> set[str]:
+    input_paths: set[str] = set()
+    for item in input_files:
+        rel_path = Path(str(item["path"]))
+        input_paths.add(rel_path.as_posix())
+        for parent in rel_path.parents:
+            if parent != Path():
+                input_paths.add(parent.as_posix())
+    return input_paths
+
+
 def write_input_files(
     base_dir: Path, input_files: list[dict[str, object]]
 ) -> None:

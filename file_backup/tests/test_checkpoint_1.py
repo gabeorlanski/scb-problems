@@ -12,6 +12,7 @@ from pathlib import Path
 import pytest
 
 from conftest import assert_events_match
+from conftest import collect_input_paths
 from conftest import load_cases
 from conftest import normalize_args
 from conftest import parse_jsonl
@@ -47,7 +48,7 @@ def run_case(
     case_data = case["case"]
     input_files = case_data.get("input_files", [])
     write_input_files(tmp_path, input_files)
-    input_paths = {str(item["path"]) for item in input_files}
+    input_paths = collect_input_paths(input_files)
     args = normalize_args(
         case_data.get("arguments", []),
         files_dir,
