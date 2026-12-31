@@ -1,0 +1,9 @@
+version: 1
+species:
+  - id: A
+  - id: B
+reactions:
+  - id: R1
+    reactants: { A: true }
+    products: { B: 1 }
+    k_fwd: 1.0

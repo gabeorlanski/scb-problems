@@ -1,0 +1,4 @@
+arguments:
+  - analyze
+  - model.json
+expected_status: 2

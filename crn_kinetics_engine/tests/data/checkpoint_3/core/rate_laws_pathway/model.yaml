@@ -1,0 +1,47 @@
+version: 1
+name: rate_laws_pathway
+temperature_K: 310.0
+voltage_V: 0.1
+species:
+  - id: S
+    initial_concentration: 2.0
+    chemostat: true
+  - id: X
+    initial_concentration: 0.2
+  - id: Y
+    initial_concentration: 0.2
+  - id: P
+    initial_concentration: 0.1
+    chemostat: true
+reactions:
+  - id: R_arr
+    reactants: { S: 1 }
+    products: { X: 1 }
+    reversible: true
+    rate_law: arrhenius
+    A_fwd: 50.0
+    Ea_fwd_J_mol: 8000.0
+    z_fwd: 0.2
+    A_rev: 15.0
+    Ea_rev_J_mol: 9000.0
+    z_rev: -0.1
+  - id: R_mar
+    reactants: { X: 1 }
+    products: { Y: 1 }
+    reversible: true
+    rate_law: marcus
+    V_ab_eV: 1.0e-7
+    lambda_eV: 0.7
+    delta_G0_eV: -0.05
+    n_e: 1.0
+  - id: R_eyr
+    reactants: { Y: 1 }
+    products: { P: 1 }
+    reversible: true
+    rate_law: eyring
+    dH_act_fwd_J_mol: 68000.0
+    dS_act_fwd_J_mol_K: -15.0
+    kappa_fwd: 0.9
+    dH_act_rev_J_mol: 71000.0
+    dS_act_rev_J_mol_K: -15.0
+    kappa_rev: 0.9

@@ -1,0 +1,4 @@
+arguments:
+  - analyze
+  - model.yaml
+expected_status: 0

@@ -1,0 +1,7 @@
+arguments:
+  - simulate
+  - model.yaml
+  - --t-end
+  - "5.0"
+  - --steady-state
+expected_status: 0

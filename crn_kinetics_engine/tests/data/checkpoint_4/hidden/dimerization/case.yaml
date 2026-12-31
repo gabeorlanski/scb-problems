@@ -1,0 +1,4 @@
+arguments:
+  - cme
+  - model.yaml
+expected_status: 0

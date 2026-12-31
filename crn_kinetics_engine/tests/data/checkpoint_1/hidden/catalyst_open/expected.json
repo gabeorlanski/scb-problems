@@ -1,0 +1,19 @@
+{
+  "name": "catalyst_open",
+  "species_ids": ["E", "S", "P"],
+  "reaction_ids": ["R_cat", "R_in", "R_out"],
+  "stoichiometry_matrix": [
+    [0, 0, 0],
+    [-1, 1, 0],
+    [1, 0, -1]
+  ],
+  "stoichiometric_rank": 2,
+  "conservation_laws": [
+    [1, 0, 0]
+  ],
+  "conserved_quantities": [0.5],
+  "reversible_reaction_ids": [],
+  "cycle_basis": [],
+  "wegscheider_satisfied": true,
+  "max_abs_cycle_affinity": 0.0
+}
